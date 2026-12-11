@@ -829,10 +829,13 @@ async def test_todo_services_ms365_errors(
 async def test_remove_items_already_deleted_personal_account(
     hass: HomeAssistant,
     setup_update_integration,
+    base_config_entry: MS365MockConfigEntry,
     listener_setup: ListenerSetupData,
     requests_mock: Mocker,
 ) -> None:
     """Test removing multiple items where one has already been deleted."""
+    assert base_config_entry.runtime_data.personal_account is True
+
     list_name = "todo.test_todo_list_1"
     requests_mock.get(URL.TODO_GET_1.value, status_code=404, json={"error": {"code": "Client Error"}})
     mock_call(requests_mock, URL.TODO_GET_2, "todo_get_2")
@@ -876,10 +879,13 @@ async def test_remove_items_already_deleted_personal_account(
 async def test_remove_items_delete_not_found_personal_account(
     hass: HomeAssistant,
     setup_update_integration,
+    base_config_entry: MS365MockConfigEntry,
     listener_setup: ListenerSetupData,
     requests_mock: Mocker,
 ) -> None:
     """Test removing multiple items where the delete of one returns not found."""
+    assert base_config_entry.runtime_data.personal_account is True
+
     list_name = "todo.test_todo_list_1"
     mock_call(requests_mock, URL.TODO_GET_1, "todo_get_1")
     mock_call(requests_mock, URL.TODO_GET_2, "todo_get_2")
@@ -910,7 +916,7 @@ async def test_remove_single_item_get_not_found(
     listener_setup: ListenerSetupData,
     requests_mock: Mocker,
 ) -> None:
-    """Test removing sinngle where the get returns not found."""
+    """Test removing single where the get returns not found."""
     list_name = "todo.test_todo_list_1"
     requests_mock.get(URL.TODO_GET_1.value, status_code=404, json={"error": {"code": "Client Error"}})
 
@@ -936,7 +942,7 @@ async def test_remove_single_item_delete_not_found(
     listener_setup: ListenerSetupData,
     requests_mock: Mocker,
 ) -> None:
-    """Test removing sinngle where the delete returns not found."""
+    """Test removing single where the delete returns not found."""
     list_name = "todo.test_todo_list_1"
     mock_call(requests_mock, URL.TODO_GET_1, "todo_get_1")
     requests_mock.delete(URL.TODO_GET_1.value, status_code=404, json={"error": {"code": "Client Error"}})

@@ -29,7 +29,6 @@ from ..const import (
     DATETIME_FORMAT,
     EVENT_HA_EVENT,
 )
-from ..helpers.utils import async_check_personal_account
 from .const_integration import (
     ATTR_ALL_TODOS,
     ATTR_CHECKLIST_ITEM_ID,
@@ -446,7 +445,7 @@ class MS365TodoList(MS365Entity, TodoListEntity):  # pylint: disable=abstract-me
                 raise
 
             if err.request.method == "DELETE":
-                if not await async_check_personal_account(self.hass, self.coordinator):
+                if not self._entry.runtime_data.personal_account:
                     raise ServiceValidationError(
                         translation_domain=DOMAIN,
                         translation_key="todo_not_found_delete",
