@@ -1,5 +1,27 @@
 # Changelog
 
+## v1.16.0 (2026/12/12)
+### ✨ Enhancements
+- [Add public client auth method](https://github.com/RogerSelwyn/MS365-ToDo/commit/2d41de870fec9e7b0e7c003c812d44aebff0124a) - @RogerSelwyn
+
+### 🧰 Maintenance
+- [Add connectivity method](https://github.com/RogerSelwyn/MS365-ToDo/commit/4879dea67838ad351bdc9a0feaf747212b33e299) - @RogerSelwyn
+- [Add further support for personal account checking](https://github.com/RogerSelwyn/MS365-ToDo/commit/7496264ee30fc8e78cedc00f5a4e8a7ef761c51c) - @RogerSelwyn
+
+### ⬆️ Dependencies
+- [update astral-sh/setup-uv action to v10.4.1 (#206)](https://github.com/RogerSelwyn/MS365-ToDo/commit/5070237007f673d724ae16a9683b210979a3d940) - @renovate[bot]
+- [update astral-sh/setup-uv action to v10.4.2 (#207)](https://github.com/RogerSelwyn/MS365-ToDo/commit/c6a3d76cbdffe2f7d695bcc978e4c4acccdd67ac) - @renovate[bot]
+- [update dependency ruff to v0.17.7 (#209)](https://github.com/RogerSelwyn/MS365-ToDo/commit/2558b3530dc58c42c85311f9deae66ef6c8b076a) - @renovate[bot]
+
+### 📚 Documentation
+- [Exclude install instructions from marketplace readme](https://github.com/RogerSelwyn/MS365-ToDo/commit/e6340b71a2e1ddd4840bdb16e414fcf8478a615f) - @RogerSelwyn
+
+### 🔖 Release
+- [Release v1.16.0](https://github.com/RogerSelwyn/MS365-ToDo/commit/8a85c2d92ddb52996363570d76d279b516128af5) - @RogerSelwyn
+
+
+
+
 ## v1.15.0 (2026/11/21)
 ### ✨ Enhancements
 - [Add checklist item renaming and native task importance⁠](https://github.com/RogerSelwyn/MS365-ToDo/pull/199) - @snfx-johaver
